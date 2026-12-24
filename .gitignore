@@ -1,0 +1,13 @@
+.env
+.env.*
+!.env.example
+*.log
+node_modules/
+dist/
+target/
+.venv/
+*.keystore
+*.jks
+*.pem
+*.key
+*.apk

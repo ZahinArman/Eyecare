@@ -1,0 +1,37 @@
+{
+  "manifest_version": 3,
+  "name": "EyePause",
+  "short_name": "EyePause",
+  "version": "1.0.0",
+  "description": "A quiet 20-20-20 eye-break reminder for Brave.",
+  "permissions": [
+    "alarms",
+    "storage",
+    "notifications",
+    "idle"
+  ],
+  "background": {
+    "service_worker": "background.js",
+    "type": "module"
+  },
+  "action": {
+    "default_title": "EyePause",
+    "default_popup": "popup.html",
+    "default_icon": {
+      "16": "icons/icon16.png",
+      "32": "icons/icon32.png",
+      "48": "icons/icon48.png",
+      "128": "icons/icon128.png"
+    }
+  },
+  "icons": {
+    "16": "icons/icon16.png",
+    "32": "icons/icon32.png",
+    "48": "icons/icon48.png",
+    "128": "icons/icon128.png"
+  },
+  "options_ui": {
+    "page": "settings.html",
+    "open_in_tab": true
+  }
+}

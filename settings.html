@@ -1,0 +1,218 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>EyePause settings</title>
+    <link rel="stylesheet" href="theme.css">
+    <link rel="stylesheet" href="settings.css">
+  </head>
+  <body>
+    <main class="settings-page">
+      <header class="settings-header">
+        <div class="brand">
+          <span class="brand-mark" aria-hidden="true">
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="none">
+              <path d="M2.8 12c2.2-3.5 5.3-5.3 9.2-5.3s7 1.8 9.2 5.3c-2.2 3.5-5.3 5.3-9.2 5.3S5 15.5 2.8 12Z" stroke="currentColor" stroke-width="1.5"/>
+              <circle cx="12" cy="12" r="2.7" fill="currentColor"/>
+            </svg>
+          </span>
+          <span class="brand-name">EyePause</span>
+        </div>
+        <p class="settings-kicker">Settings</p>
+      </header>
+
+      <div class="intro">
+        <h1>Quiet reminders, kept simple.</h1>
+        <p>
+          A lightweight 20-20-20 habit reminder. Everything stays on this device.
+        </p>
+      </div>
+
+      <p class="notice notice-danger" id="settingsError" role="alert" hidden></p>
+      <p class="notice" id="notificationStatus" hidden></p>
+
+      <form id="settingsForm" novalidate>
+        <section class="panel" aria-labelledby="remindersHeading">
+          <div class="panel-heading">
+            <h2 id="remindersHeading">Reminders</h2>
+            <p>Your core focus-break cycle.</p>
+          </div>
+
+          <label class="row row-toggle" for="remindersEnabled">
+            <span class="row-copy">
+              <span class="row-title">Enable reminders</span>
+              <span class="row-help">Show a quiet reminder during active computer use.</span>
+            </span>
+            <input type="checkbox" id="remindersEnabled">
+          </label>
+
+          <div class="row">
+            <div class="row-copy">
+              <label class="row-title" for="focusMinutes">Focus interval</label>
+              <p class="row-help">Active time between eye breaks.</p>
+            </div>
+            <div class="control">
+              <input type="number" id="focusMinutes" min="5" max="120" step="1" inputmode="numeric" required>
+              <span class="unit">min</span>
+            </div>
+          </div>
+
+          <div class="row">
+            <div class="row-copy">
+              <label class="row-title" for="breakSeconds">Guided break length</label>
+              <p class="row-help">Time for the on-screen countdown.</p>
+            </div>
+            <div class="control">
+              <input type="number" id="breakSeconds" min="5" max="120" step="1" inputmode="numeric" required>
+              <span class="unit">sec</span>
+            </div>
+          </div>
+
+          <label class="row row-toggle" for="soundEnabled">
+            <span class="row-copy">
+              <span class="row-title">Completion chime</span>
+              <span class="row-help">
+                A soft two-note tone when a guided break ends. Plays while the
+                popup remains open.
+              </span>
+            </span>
+            <input type="checkbox" id="soundEnabled">
+          </label>
+        </section>
+
+        <section class="panel" aria-labelledby="extraHeading">
+          <div class="panel-heading">
+            <h2 id="extraHeading">Optional reminders</h2>
+            <p>Off by default. Enable only what is useful to you.</p>
+          </div>
+
+          <label class="row row-toggle" for="blinkEnabled">
+            <span class="row-copy">
+              <span class="row-title">Blink reminder</span>
+              <span class="row-help">A brief nudge to blink fully and relax your focus.</span>
+            </span>
+            <input type="checkbox" id="blinkEnabled">
+          </label>
+
+          <div class="row sub-row">
+            <div class="row-copy">
+              <label class="row-title" for="blinkMinutes">Blink interval</label>
+              <p class="row-help">Not a medical frequency; just a gentle reminder.</p>
+            </div>
+            <div class="control">
+              <input type="number" id="blinkMinutes" min="1" max="60" step="1" inputmode="numeric" required>
+              <span class="unit">min</span>
+            </div>
+          </div>
+
+          <label class="row row-toggle" for="longerEnabled">
+            <span class="row-copy">
+              <span class="row-title">Longer break reminder</span>
+              <span class="row-help">Suggests standing up and stepping away from the screen.</span>
+            </span>
+            <input type="checkbox" id="longerEnabled">
+          </label>
+
+          <div class="row sub-row">
+            <div class="row-copy">
+              <label class="row-title" for="longerMinutes">Longer break interval</label>
+              <p class="row-help">Active time between longer-break suggestions.</p>
+            </div>
+            <div class="control">
+              <input type="number" id="longerMinutes" min="15" max="240" step="1" inputmode="numeric" required>
+              <span class="unit">min</span>
+            </div>
+          </div>
+        </section>
+
+        <section class="panel" aria-labelledby="contextHeading">
+          <div class="panel-heading">
+            <h2 id="contextHeading">Context</h2>
+            <p>Pause reminders when you are away or need quiet.</p>
+          </div>
+
+          <label class="row row-toggle" for="idleEnabled">
+            <span class="row-copy">
+              <span class="row-title">Pause while away</span>
+              <span class="row-help">
+                Uses Brave's system idle signal only. No page or keyboard tracking.
+              </span>
+            </span>
+            <input type="checkbox" id="idleEnabled">
+          </label>
+
+          <div class="row sub-row">
+            <div class="row-copy">
+              <label class="row-title" for="idleMinutes">Inactivity threshold</label>
+              <p class="row-help">
+                After this long without input, reminders pause. Intervals restart
+                after a longer absence.
+              </p>
+            </div>
+            <div class="control">
+              <input type="number" id="idleMinutes" min="1" max="60" step="1" inputmode="numeric" required>
+              <span class="unit">min</span>
+            </div>
+          </div>
+
+          <label class="row row-toggle" for="quietEnabled">
+            <span class="row-copy">
+              <span class="row-title">Quiet hours</span>
+              <span class="row-help">Hold notifications during a chosen daily period.</span>
+            </span>
+            <input type="checkbox" id="quietEnabled">
+          </label>
+
+          <div class="row sub-row quiet-row">
+            <div class="row-copy">
+              <span class="row-title">Quiet period</span>
+              <p class="row-help">Uses your computer's local time.</p>
+            </div>
+            <div class="control control-time">
+              <label class="time-label" for="quietStart">From</label>
+              <input type="time" id="quietStart" required>
+              <label class="time-label" for="quietEnd">to</label>
+              <input type="time" id="quietEnd" required>
+            </div>
+          </div>
+        </section>
+
+        <section class="privacy" aria-labelledby="privacyHeading">
+          <h2 id="privacyHeading">Private by design</h2>
+          <p>
+            EyePause stores settings and small scheduling timestamps in
+            <code>chrome.storage.local</code>. It has no host permissions, reads no
+            page contents, injects no scripts, and makes no network requests.
+          </p>
+          <p class="fine">
+            Permissions: alarms (scheduling), storage (local settings and state),
+            notifications (quiet reminders), and idle (pause when you are away).
+          </p>
+        </section>
+
+        <div class="form-actions">
+          <button class="btn btn-quiet" id="restoreButton" type="button">
+            Restore defaults
+          </button>
+          <div class="save-group">
+            <p class="save-status" id="saveStatus" role="status" aria-live="polite"></p>
+            <button class="btn btn-primary" id="saveButton" type="submit">
+              Save changes
+            </button>
+          </div>
+        </div>
+      </form>
+
+      <footer class="settings-footer">
+        <p>
+          EyePause is a habit reminder, not a medical device. It does not prevent,
+          diagnose, or treat eye conditions.
+        </p>
+        <p class="fine">EyePause 1.0 · Local only · No accounts</p>
+      </footer>
+    </main>
+
+    <script type="module" src="settings.js"></script>
+  </body>
+</html>
